@@ -7,10 +7,11 @@ locals {
   env_suffix = substr(var.account_shortname, -3, 3)
 }
 
+# foundation-core operational-alerting Slack topic (lookup by name).
 data "aws_sns_topic" "wallet_alerts" {
   count    = var.wallet_monitor_query_create || var.spot_wallet_monitor_create ? 1 : 0
   provider = aws.use1
-  name     = "titanio-${local.env_suffix}-dev-alerts"
+  name     = "titanio-${local.env_suffix}-hpdx-alerts"
 }
 
 data "archive_file" "wallet_monitor_query" {

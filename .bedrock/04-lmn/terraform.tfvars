@@ -17,8 +17,8 @@ titanio_net_edge_vpn = "172.18.16.0/20"
 
 # To call mapped vars in code: `var.proxy_ecs["create"]`
 proxy_ecs = {
-  create          = "true"
-  protect         = "true"
+  create          = "false"
+  protect         = "false"
   task_worker_qty = "1"
   name            = "proxy-router"
 }
@@ -36,8 +36,8 @@ validator_registry_address     = "0xcd0281d88c15ec5c84233d7bc15e57c8b75437a0"
 # validator_url                = "validator.lumerin.io:7301"
 
 proxy_router = {
-  create                 = "true"
-  monitor_metric_filters = "true"
+  create                 = "false"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
@@ -63,8 +63,8 @@ proxy_router = {
 }
 
 proxy_validator = {
-  create                 = "true"
-  monitor_metric_filters = "true"
+  create                 = "false"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
@@ -91,15 +91,15 @@ proxy_validator = {
 # Create Cloudwatch Metrics & Dashboards
 # Spot node pollers. HPDX gas wallets stay on the Base wallet monitor below.
 monitoring_frequency        = "rate(5 minutes)"
-financials_query_create     = "true"
-proxy_router_query_create   = "true"
-validator_query_create      = "true"
-indexer_query_create        = "true"
-monitoring_dashboard_create = "true"
+financials_query_create     = "false"
+proxy_router_query_create   = "false"
+validator_query_create      = "false"
+indexer_query_create        = "false"
+monitoring_dashboard_create = "false"
 eth_chain                   = "8453" # Unused by the spot pollers. HPDX wallet monitor uses wallet_monitor_query.eth_chain.
 
 # Spot seller and validator gas on Arbitrum. Own function and metric namespace.
-spot_wallet_monitor_create    = true
+spot_wallet_monitor_create    = false
 spot_wallet_monitor_frequency = "rate(15 minutes)"
 spot_wallet_monitor_query = {
   name                     = "bedrock-spot-wallet-monitor"
@@ -124,7 +124,7 @@ spot_wallets_to_watch = [
 ]
 
 # Wallet Monitor Configuration
-wallet_monitor_query_create = "true"
+wallet_monitor_query_create = "false"
 wallet_monitor_frequency    = "rate(15 minutes)"
 wallet_monitor_query = {
   name                     = "bedrock-wallet-monitor"
@@ -151,7 +151,7 @@ wallets_to_watch = [
 
 proxy_routertwo = {
   create                 = "false"
-  monitor_metric_filters = "true"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
