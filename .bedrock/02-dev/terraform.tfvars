@@ -17,8 +17,8 @@ titanio_net_edge_vpn = "172.18.16.0/20"
 
 # To call mapped vars in code: `var.proxy_ecs["create"]`
 proxy_ecs = {
-  create          = "true"
-  protect         = "true"
+  create          = "false"
+  protect         = "false"
   task_worker_qty = "1"
   name            = "proxy-router"
 }
@@ -38,8 +38,8 @@ validator_registry_address = "0x959922be3caee4b8cd9a407cc3ac1c251c2007b1"
 # validator_url                = "validator.dev.lumerin.io:7301"
 
 proxy_router = {
-  create                 = "true"
-  monitor_metric_filters = "true"
+  create                 = "false"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
@@ -65,8 +65,8 @@ proxy_router = {
 }
 
 proxy_validator = {
-  create                 = "true"
-  monitor_metric_filters = "true"
+  create                 = "false"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
@@ -97,11 +97,11 @@ financials_query_create     = "false"
 proxy_router_query_create   = "false"
 validator_query_create      = "false"
 indexer_query_create        = "false"
-monitoring_dashboard_create = "true"
+monitoring_dashboard_create = "false"
 eth_chain                   = "84532" # Base Sepolia. Wallet monitor uses wallet_monitor_query.eth_chain.
 
 # Wallet Monitor Configuration
-wallet_monitor_query_create = "true"
+wallet_monitor_query_create = "false"
 wallet_monitor_frequency    = "rate(5 minutes)" # More frequent for dev/testing
 wallet_monitor_query = {
   name                     = "bedrock-wallet-monitor"
@@ -129,7 +129,7 @@ wallets_to_watch = [
 
 proxy_routertwo = {
   create                 = "false"
-  monitor_metric_filters = "true"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"

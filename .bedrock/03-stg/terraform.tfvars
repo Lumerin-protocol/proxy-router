@@ -129,7 +129,7 @@ wallets_to_watch = [
 
 proxy_routertwo = {
   create                 = "false"
-  monitor_metric_filters = "true"
+  monitor_metric_filters = "false"
   protect                = "false"
   svca_cnt_port          = "3333"
   svca_hst_port          = "3333"
